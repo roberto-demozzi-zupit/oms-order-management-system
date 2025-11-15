@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: oms-postgres
+    environment:
+      POSTGRES_DB: ordermanagement
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d
+    networks:
+      - oms-network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: oms-keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres123
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
+      KC_HTTP_ENABLED: true
+    # Add --import-realm to ensure mounted realm file is imported on startup
+    command: start-dev --import-realm
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - oms-network
+    volumes:
+      - ./keycloak-realm-export.json:/opt/keycloak/data/import/keycloak-realm-export.json:ro
+
+volumes:
+  postgres_data:
+
+networks:
+  oms-network:
+    driver: bridge

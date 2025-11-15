@@ -1,0 +1,86 @@
+{
+  "realm": "OMS-Realm",
+  "enabled": true,
+  "displayName": "Order Management System",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Administrator role with full system access" },
+      { "name": "supervisor", "description": "Supervisor role with order assignment and status change permissions" },
+      { "name": "operative", "description": "Operative role with order status change permissions" },
+      { "name": "customer", "description": "Customer role with basic order access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "oms-frontend",
+      "name": "OMS Frontend Angular App",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect",
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "oms-backend",
+      "name": "OMS Backend API",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "protocol": "openid-connect"
+    }
+  ],
+  "requiredActions": [],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@ordermanagement.local",
+      "firstName": "System",
+      "lastName": "Administrator",
+      "credentials": [ { "type": "password", "value": "admin123", "temporary": false } ],
+      "realmRoles": ["admin"],
+      "requiredActions": []
+    },
+    {
+      "username": "supervisor1",
+      "enabled": true,
+      "email": "supervisor@ordermanagement.local",
+      "firstName": "John",
+      "lastName": "Supervisor",
+      "credentials": [ { "type": "password", "value": "supervisor123", "temporary": false } ],
+      "realmRoles": ["supervisor"],
+      "requiredActions": []
+    },
+    {
+      "username": "operative1",
+      "enabled": true,
+      "email": "operative@ordermanagement.local",
+      "firstName": "Jane",
+      "lastName": "Operative",
+      "credentials": [ { "type": "password", "value": "operative123", "temporary": false } ],
+      "realmRoles": ["operative"],
+      "requiredActions": []
+    },
+    {
+      "username": "customer1",
+      "enabled": true,
+      "email": "customer@ordermanagement.local",
+      "firstName": "Bob",
+      "lastName": "Customer",
+      "credentials": [ { "type": "password", "value": "customer123", "temporary": false } ],
+      "realmRoles": ["customer"],
+      "requiredActions": []
+    }
+  ]
+}

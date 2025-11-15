@@ -1,0 +1,86 @@
+<div class="order-detail-container" *ngIf="order">
+  <mat-card>
+    <mat-card-header>
+      <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <mat-card-title>Order Details</mat-card-title>
+      <button mat-raised-button 
+              color="primary" 
+              *ngIf="canChangeStatus"
+              [matMenuTriggerFor]="statusMenu">
+        Change Status
+      </button>
+      <mat-menu #statusMenu="matMenu">
+        <button mat-menu-item (click)="updateStatus('New')">New</button>
+        <button mat-menu-item (click)="updateStatus('In Progress')">In Progress</button>
+        <button mat-menu-item (click)="updateStatus('Completed')">Completed</button>
+      </mat-menu>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="order-info">
+        <div class="info-row">
+          <strong>Status:</strong>
+          <mat-chip [ngClass]="'status-' + order.status.toLowerCase()">
+            {{ order.status }}
+          </mat-chip>
+        </div>
+        
+        <div class="info-row">
+          <strong>Description:</strong>
+          <p>{{ order.description }}</p>
+        </div>
+
+        <div class="info-row">
+          <strong>Created:</strong>
+          <span>{{ order.createDate | date:'medium' }}</span>
+        </div>
+
+        <div class="info-row" *ngIf="order.dueDate">
+          <strong>Due Date:</strong>
+          <span>{{ order.dueDate | date:'medium' }}</span>
+        </div>
+
+        <div class="info-row" *ngIf="order.assignedToUserId">
+          <strong>Assigned To:</strong>
+          <span>{{ order.assignedToUserId }}</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="comments-section">
+        <h3>Comments</h3>
+        
+        <div class="comment-list">
+          <mat-card *ngFor="let comment of comments" class="comment-card">
+            <mat-card-content>
+              <div class="comment-header">
+                <strong>{{ comment.createdBy }}</strong>
+                <span class="comment-date">{{ comment.createDate | date:'short' }}</span>
+              </div>
+              <p>{{ comment.content }}</p>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <form [formGroup]="commentForm" (ngSubmit)="addComment()" class="comment-form">
+          <mat-form-field class="full-width">
+            <mat-label>Add a comment</mat-label>
+            <textarea matInput 
+                      formControlName="content" 
+                      rows="3"
+                      placeholder="Enter your comment"></textarea>
+            <mat-error *ngIf="commentForm.get('content')?.hasError('required')">
+              Comment is required
+            </mat-error>
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!commentForm.valid">
+            Add Comment
+          </button>
+        </form>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
